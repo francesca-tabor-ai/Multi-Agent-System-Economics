@@ -74,7 +74,14 @@ export interface GuardrailResult {
   spend_velocity: number;
 }
 
-export const api = {
+import { mockApi } from "./demoApi";
+
+// Demo mode: the deployed portfolio build has no backend, so every call is
+// served by an in-browser mock that ports the FastAPI logic. Set
+// NEXT_PUBLIC_API_URL to use the real backend instead.
+const DEMO_MODE = !process.env.NEXT_PUBLIC_API_URL;
+
+const realApi = {
   simulateWorkflowCost(data: SimulationRequest) {
     return apiFetch<CostBreakdown>("/simulate/workflow-cost", {
       method: "POST",
@@ -110,3 +117,5 @@ export const api = {
     });
   },
 };
+
+export const api: typeof realApi = DEMO_MODE ? mockApi : realApi;

@@ -30,6 +30,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-950 text-gray-100 min-h-screen`}
       >
+        <div className="bg-amber-500/10 border-b border-amber-500/20 text-amber-300 text-xs text-center py-1.5">
+          Demo mode — sample data, calculations run in your browser
+        </div>
         <Nav />
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {children}
